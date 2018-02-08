@@ -1,3 +1,5 @@
+# ABSTRACT
+
 > SPI performance improvement using DMA  
 > Tested on EspruinoWIFI only
 
@@ -15,7 +17,7 @@ Using DMA improves SPI performance in two ways:
 
 The chosen procedure is still synchronous, but none-blocking. This is closer to hardware behaviour and allows a more practicable coding avaoiding the async's hell of callbacks as well as the demand for unpredictable buffer queues.
 
-## why wrapper class instead of overriding original SPI class?
+== why wrapper class instead of overriding original SPI class?
 
 - override of native prototypes is possible, but there is *no* option for an inherited call to *super* (see [here](http://forum.espruino.com/conversations/289032/))
 - override+inherit is at least necessary for the .setup() method to fetch current baudrate
