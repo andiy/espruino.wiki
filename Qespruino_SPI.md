@@ -49,7 +49,7 @@ QSPI1.writeInterlaced(buf1);
 buf2[..]=...;				
 QSPI1.writeInterlaced(buf2);
 ```
-## Dealing with CS pins
+## Dealing_with_CS_pins
 
 At the end of a transmission we may need to toggle a CS pin (to deselect an SPI slave).
 
