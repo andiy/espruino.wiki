@@ -1,5 +1,3 @@
-# ABSTRACT
-
 > SPI performance improvement using DMA  
 > Tested on EspruinoWIFI only
 
