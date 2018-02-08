@@ -1,7 +1,7 @@
 > SPI performance improvement using DMA  
 > Tested on EspruinoWIFI only
 
-Using DMA improves SPI performance in two ways:
+## Using DMA improves SPI performance in two ways:
 	
 1. Eliminates inter-byte gaps caused by software reload of SPI TX register as described [here](
   https://javakys.wordpress.com/2014/09/04/how-to-implement-full-duplex-spi-communication-using-spi-dma-mode-on-stm32f2xx-or-stm32f4xx/)
@@ -10,12 +10,13 @@ Using DMA improves SPI performance in two ways:
 	
 2. Transmission commands return immediately after transmission has **started**  
   This allows your application to prepare the next data (or do something else) *in parallel* to transmission.
-			
-## why not write"Async"?
+
+### why not write"Async"?
 
 The chosen procedure is still synchronous, but none-blocking. This is closer to hardware behaviour and allows a more practicable coding avaoiding the async's hell of callbacks as well as the demand for unpredictable buffer queues.
 
-== why wrapper class instead of overriding original SPI class?
+### why wrapper class 
+..instead of overriding original SPI class?
 
 - override of native prototypes is possible, but there is *no* option for an inherited call to *super* (see [here](http://forum.espruino.com/conversations/289032/))
 - override+inherit is at least necessary for the .setup() method to fetch current baudrate
