@@ -103,7 +103,7 @@ Similar to native `SPI.setup()`.
 ## QSPI.awaitInterlaced
 
 If you need to know when transmission ends, e.g. to toggle a CS pin.
-See examples [Dealing with CS pins](#Dealing with CS pins).
+See examples [Dealing with CS pins](#Dealing_with_CS_pins).
 
 > Note that the async callback *may fire synchronously* if the DMA has already finished when the function is called.
 
