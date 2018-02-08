@@ -1,9 +1,8 @@
-ABSTRACT
-SAMPLE
-REFERENCE
-QSPI.create module QSPI, Qspi Class
-QSPI constructor
-qspi.waitInterlaced
-qspi.writeInterlaced
-qspi.writeInterlaced$
+# ABSTRACT
+# SAMPLE
+# REFERENCE
+## qspi.create module qspi, QSPI constructor
+## QSPI.waitInterlaced
+## QSPI.writeInterlaced
+## QSPI.writeInterlaced$
 
