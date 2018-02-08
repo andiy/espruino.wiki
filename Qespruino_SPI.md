@@ -49,7 +49,7 @@ QSPI1.writeInterlaced(buf1);
 buf2[..]=...;				
 QSPI1.writeInterlaced(buf2);
 ```
-## Dealing with CS (select SPI slave) pins 
+## Dealing with CS (select SPI slave) pins (#sample-await)
 
 At the end of a transmission we may need to toggle a CS pin.
 
@@ -103,7 +103,7 @@ Similar to native `SPI.setup()`.
 ## QSPI.waitInterlaced
 
 If you need to know when transmission ends, e.g. to toggle a CS pin.
-See examples [Dealing with CS (select SPI slave) pins].
+See examples [Dealing with CS (select SPI slave) pins](#sample-await).
 
 > Note that the async callback *may fire synchronously* if the DMA has already finished when the function is called.
 
