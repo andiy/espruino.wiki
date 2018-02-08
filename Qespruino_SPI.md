@@ -81,17 +81,34 @@ SPI1.send(...);
 
 # REFERENCE
 
-## QSPI = require('Qespruino_spi');
+## require
 
-## QSPIx= new QSPI( SPIx)
- qspi.create module qspi, QSPI constructor
+```javascript
+QSPI = require('Qespruino_spi');
+```
+
+## QSPI constructor
+
+```javascript
+const QSPIx= new QSPI( SPIx);
+```
+* `SPIx` ... one of the native interfaces; tested for EspruinoWIFI's SPI1, SPI2, SPI3
+
+## QSPI.setup
+
+Similar to native `SPI.setup()`.
+
+> **Never** call the native's SPI.setup(...) directly!
 
 ## QSPI.waitInterlaced
 
 If you need to know when transmission ends, e.g. to toggle a CS pin.
-See examples [Dealing with CS (select SPI slave) pins]
+See examples [Dealing with CS (select SPI slave) pins].
+
+> Note that the async callback *may fire synchronously* if the DMA has already finished when the function is called.
 
 ## QSPI.writeInterlaced
+
 ```javascript
 QSPI.writeInterlaced(flat_buf)
 ```
@@ -112,6 +129,17 @@ Therefore it is important that `flat_buf` remains unchanged until transmission c
 * awaitInterlaced(callback) fires the callback
 
 ## QSPI.writeInterlaced$
+
+Limited hi-performace call of `writeInterlaced()`.
+```javascript
+QSPI.writeInterlaced$(flat_buf_ptr,flat_buf_bytes)
+```
+* `flat_buf_ptr` ... address of a *flat* buffer variable as returned by `E.getAddressOf(mybuf,1)`
+* `flat_buf_bytes` ... number of bytes to transmit starting at `flat_buf_ptr`
+
+This function is intended to provide the *fastest possible way* to start (repetitive) transmissions, at the expense of calling parameter validation. 
+
+> Use this only if you need a bit more speed and you really know what you do.
 
 # EXTERNAL DOCS
 * [Great summary of SPI+DMA](https://javakys.wordpress.com/2014/09/04/how-to-implement-full-duplex-spi-communication-using-spi-dma-mode-on-stm32f2xx-or-stm32f4xx/)
