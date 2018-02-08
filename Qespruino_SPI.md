@@ -80,10 +80,48 @@ SPI1.send(...);
 
 
 # REFERENCE
+
 ## QSPI = require('Qespruino_spi');
+
 ## QSPIx= new QSPI( SPIx)
  qspi.create module qspi, QSPI constructor
+
 ## QSPI.waitInterlaced
+
+If you need to know when transmission ends, e.g. to toggle a CS pin.
+See examples [Dealing with CS (select SPI slave) pins]
+
 ## QSPI.writeInterlaced
+```javascript
+QSPI.writeInterlaced(flat_buf)
+```
+To send a buffer content of *1, 2 or 4 bytes* multiple times, add `repeat_cnt`:
+```javascript
+QSPI.writeInterlaced(flat_buf124,repeat_cnt)
+```
+* `flat_buf` ... *flat* buffer created with `E.toString`, `E.newUint8Array` or similar
+* `repeat_cnt` ... optional (default=1); when >1, `flat_buf` must be of length 1, 2 or 4
+
+The function
+1. Waits until any previous transmission finishes,
+2. **starts** the new transmission and returns then `immediately` 
+
+Therefore it is important that `flat_buf` remains unchanged until transmission completes. This is granted when
+* the *next* writeInterlaced(...) returns, or
+* awaitInterlaced() returns, or
+* awaitInterlaced(callback) fires the callback
+
 ## QSPI.writeInterlaced$
+
+# EXTERNAL DOCS
+* [Great summary of SPI+DMA](https://javakys.wordpress.com/2014/09/04/how-to-implement-full-duplex-spi-communication-using-spi-dma-mode-on-stm32f2xx-or-stm32f4xx/)
+* [Details about the STM's DMA](http://www.st.com/content/ccc/resource/technical/document/application_note/27/46/7c/ea/2d/91/40/a9/DM00046011.pdf/files/DM00046011.pdf/jcr:content/translations/en.DM00046011.pdf)
+* [Base adresses for EspruinoWIFI STM32F411](http://www.espruino.com/datasheets/STM32F411xE.pdf)
+* [Register definitions in C](https://github.com/espruino/Espruino/tree/master/targetlibs/stm32f4/lib)
+* [STM32F4 hw manual](http://www.st.com/content/ccc/resource/technical/document/reference_manual/9b/53/39/1c/f7/01/4a/79/DM00119316.pdf/files/DM00119316.pdf/jcr:content/translations/en.DM00119316.pdf)
+
+* [Espruino's E.asm implementation](https://github.com/espruino/EspruinoTools/blob/ccff437d9a040712556e9e27f028dd8db67eb56a/plugins/assembler.js)
+* [ARM thumb instruction set](https://ece.uwaterloo.ca/~ece222/ARM/ARM7-TDMI-manual-pt3.pdf)
+* [ARM thumb 16bit cheat sheet](http://infocenter.arm.com/help/topic/com.arm.doc.qrc0006e/QRC0006_UAL16.pdf)
+* [Cortex M4 programming manual](http://www.st.com/content/ccc/resource/technical/document/programming_manual/6c/3a/cb/e7/e4/ea/44/9b/DM00046982.pdf/files/DM00046982.pdf/jcr:content/translations/en.DM00046982.pdf)
 
