@@ -1,1 +1,1 @@
-Welcome to the espruino wiki!
+[readme.md](https://github.com/andiy/espruino)
